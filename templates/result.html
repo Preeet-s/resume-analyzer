@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Resume Analysis Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .highlight {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00ffcc;
+        }
+
+        .progress {
+            background: #333;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: #00ffcc;
+            /* width: {{ match_score }}%; */
+        }
+
+        .skills span {
+            display: inline-block;
+            background: #444;
+            padding: 8px 12px;
+            border-radius: 20px;
+            margin: 5px;
+        }
+
+        .matched span {
+            background: #28a745;
+        }
+
+        .missing span {
+            background: #dc3545;
+        }
+
+        .roles {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .role-card {
+            flex: 1;
+            margin: 10px;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .btn {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            background: #00ffcc;
+            color: black;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📊 Resume Analysis Result</h1>
+
+    <!-- Prediction -->
+    <div class="card">
+        <p>🎯 Predicted Role:</p>
+        <div class="highlight">{{ prediction }}</div>
+        <p>Confidence: {{ prediction_score }}%</p>
+    </div>
+
+    <!-- Match Score -->
+    <div class="card">
+        <p>📈 ATS Match Score: {{ match_score }}%</p>
+        <div class="progress">
+            <div class="progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- Top Roles -->
+    <div class="card">
+        <h3>🎯 Top Matching Roles</h3>
+        <div class="roles">
+            {% for role, score in top_roles %}
+            <div class="role-card">
+                <h4>{{ role }}</h4>
+                <p>{{ score }}%</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Extracted Skills -->
+    <div class="card">
+        <h3>🛠 Extracted Skills</h3>
+        <div class="skills">
+            {% for skill in skills %}
+                <span>{{ skill }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Matched Skills -->
+    <div class="card matched">
+        <h3>✅ Matched Skills</h3>
+        <div class="skills">
+            {% for skill in matched %}
+                <span>{{ skill }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Missing Skills -->
+    <div class="card missing">
+        <h3>❌ Missing Skills</h3>
+        <div class="skills">
+            {% for skill in missing %}
+                <span>{{ skill }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <a href="/" class="btn">⬅ Upload Another Resume</a>
+
+</div>
+
+</body>
+</html>
